@@ -1,0 +1,15 @@
+{
+  "name": "Rep Book",
+  "short_name": "Rep Book",
+  "description": "A workout log that lives on your phone: sets, cardio, progress and targets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F6F7",
+  "theme_color": "#0A6C73",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
