@@ -170,6 +170,7 @@ textarea{resize:vertical}
 .exsvg .padl{stroke:var(--accent);opacity:.5}
 .exsvg .padf{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
 .exsvg .floor{stroke:var(--line);stroke-width:1.5}
+.exsvg .mat{fill:none;stroke:var(--line);stroke-width:1.5}
 .exsvg .kbh{fill:none;stroke:var(--equip);stroke-width:1.6}
 .exsvg .orbit{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:3 2.5}
 .exsvg .orbitf{fill:var(--accent)}
@@ -508,9 +509,10 @@ const CATALOG = [
   X("Back extension","back","bodyweight","Lower back, glutes and hamstrings.",
     ["Hips on the pad, ankles hooked, arms crossed on your chest.","Lower your torso by bending at the hips.","Rise until your body forms a straight line."],
     HP(48,52,140,320,140,225,225), HP(48,52,45,225,45,225,225), [{k:"line",l:[10,92,54,56],w:3}, PAD("hip",{dx:4,dy:3,s:1,r:4}), PAD("ankle",{dx:2,dy:-4,s:1})]),
+  /* seen from above: arms out to the sides, elbows bent, hands level with the head (a W, like a fork) */
   X("Prone back extension","back","bodyweight","Lower and upper back, rear shoulders and glutes.",
-    ["Lie face down, legs straight, arms by your sides.","Lift your arms, shoulders and chest off the floor, squeezing your shoulder blades together.","Hold briefly, then lower slowly. Your legs stay on the floor."],
-    HP(54,87,270,90,90,90,90), HP(54,87,295,75,75,90,90), []),
+    ["Lie face down, legs straight. Put your arms out to the sides with your elbows bent, hands about level with your head, so your arms form a W.","Lift your arms, shoulders and chest off the floor, pulling your elbows slightly down and back and squeezing your shoulder blades together.","Hold briefly, then lower slowly. Your legs stay on the floor."],
+    HP(50,50,0,100,20,175,180,{front:1,top:1}), HP(50,50,0,122,32,175,180,{front:1,top:1}), [{k:"mat",r:[17,5,66,92]}], ["torso","ua"]),
 
   /* shoulders */
   X("Overhead press","shoulders","barbell","Shoulders, triceps and upper chest.",
@@ -719,6 +721,7 @@ function eqSVG(x, J, J0){
         back += ln(add(src.hip, [n[0]*5.5 - u[0]*2, n[1]*5.5 - u[1]*2]), add(src.neck, [n[0]*5.5 + u[0]*3, n[1]*5.5 + u[1]*3]), 5, "padl"); break; }
       case "bench": back += `<rect class="eqf" x="${e.x}" y="${e.y}" width="${e.w}" height="4.5" rx="1.5"/>` + ln([e.x+4, e.y+4], [e.x+4, 92], 2.5, "eq") + ln([e.x+e.w-4, e.y+4], [e.x+e.w-4, 92], 2.5, "eq"); break;
       case "rect": back += `<rect class="eqf" x="${e.r[0]}" y="${e.r[1]}" width="${e.r[2]}" height="${e.r[3]}" rx="1"/>`; break;
+      case "mat": back += `<rect class="mat" x="${e.r[0]}" y="${e.r[1]}" width="${e.r[2]}" height="${e.r[3]}" rx="4"/>`; break;
       case "line": back += ln([e.l[0], e.l[1]], [e.l[2], e.l[3]], e.w || 3, "eq"); break;
       case "stack": { const sx = e.x || 88; back += `<rect class="eqo" x="${sx}" y="34" width="9" height="58" rx="1.5"/>` + [0,1,2,3,4].map(i => ln([sx+2, 76+i*3], [sx+7, 76+i*3], 1.6, "eq")).join(""); break; }
       case "plat": { const c = add(J[e.j], e.n || [0,0]), h = e.len/2; front += ln([c[0]-e.d[0]*h, c[1]-e.d[1]*h], [c[0]+e.d[0]*h, c[1]+e.d[1]*h], 4, "eq"); break; }
@@ -736,11 +739,11 @@ function viewBoxFor(x){
   for (const e of x.eq) {
     if (Array.isArray(e.p)) { pts.push(e.p); if (e.both) pts.push([2*J0.hip[0] - e.p[0], e.p[1]]); }
     if (e.l) pts.push([e.l[0], e.l[1]], [e.l[2], e.l[3]]);
-    if (e.k === "rect") pts.push([e.r[0], e.r[1]], [e.r[0]+e.r[2], e.r[1]+e.r[3]]);
+    if (e.k === "rect" || e.k === "mat") pts.push([e.r[0], e.r[1]], [e.r[0]+e.r[2], e.r[1]+e.r[3]]);
     if (e.k === "bench") pts.push([e.x, e.y], [e.x+e.w, 92]);
     if (e.k === "stack") pts.push([(e.x||88)+9, 34]);
   }
-  pts.push([J0.hip[0], 92]);
+  if (!x.p[0].top) pts.push([J0.hip[0], 92]);
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const s = Math.max(x1-x0, y1-y0) + 24, cxm = (x0+x1)/2, cym = (y0+y1)/2;
@@ -752,7 +755,7 @@ function exSVG(x, k, ghost){
   if (!x || !x.p) return figure(x ? x.muscle : "other");
   const vb = viewBoxFor(x), J0 = solve(x.p[0]), p = lerpPose(x.p[0], x.p[1], k), J = solve(p);
   const eq = eqSVG(x, J, J0);
-  return `<svg class="exsvg" viewBox="${vb.map(f1).join(" ")}" aria-hidden="true">${ln([vb[0], 92], [vb[0]+vb[2], 92], 1.5, "floor")}${eq.back}${ghost ? bodySVG(J0, x.p[0], [], "ghost") : ""}${bodySVG(J, p, x.w || WORK[x.muscle] || [], "")}${eq.front}</svg>`;
+  return `<svg class="exsvg" viewBox="${vb.map(f1).join(" ")}" aria-hidden="true">${x.p[0].top ? "" : ln([vb[0], 92], [vb[0]+vb[2], 92], 1.5, "floor")}${eq.back}${ghost ? bodySVG(J0, x.p[0], [], "ghost") : ""}${bodySVG(J, p, x.w || WORK[x.muscle] || [], "")}${eq.front}</svg>`;
 }
 const pic = (name, fallback) => exSVG(lib(name) || fallback || {muscle:"other"}, 1, true);
 
