@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rep Book</title>
-<meta name="description" content="A workout log that lives on your phone: sets, cardio, progress and targets.">
+<meta name="description" content="A workout log that lives on your phone: sets, cardio, progress, targets and skills to learn.">
 <meta name="theme-color" content="#0A6C73">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -282,7 +282,7 @@ textarea{resize:vertical}
 
 /* tab bar */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
 .tabs button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;font-size:.75rem;font-weight:600;color:var(--muted);min-height:56px}
 .tabs svg{width:24px;height:24px}
 .tabs button[aria-current="page"]{color:var(--accent)}
@@ -309,6 +309,66 @@ textarea{resize:vertical}
 .badge{display:inline-flex;align-items:center;gap:6px;background:var(--good-soft);color:var(--good);border-radius:999px;padding:4px 10px;font-weight:600;font-size:.85rem}
 .restore-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #file-restore{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* skills: library tiles, skill cards, today's drills, stage test, roadmap */
+.sk-ic{width:52px;height:52px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.sk-ic svg{width:30px;height:30px}
+.sk-ic.acro{background:var(--hot-soft);color:var(--hot)}
+.sk-ic.balance{background:var(--warn-soft);color:var(--warn)}
+.sk-ic.strength{background:var(--good-soft);color:var(--good)}
+.sk-ic.lg{width:60px;height:60px}
+.sk-ic.lg svg{width:36px;height:36px}
+button.sk-card{text-align:left;width:100%;font:inherit;color:inherit}
+.sk-steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.sk-steps i{height:8px;border-radius:999px;background:var(--sunk);border:1px solid var(--line)}
+.sk-steps i.done{background:var(--accent);border-color:var(--accent)}
+.sk-steps i.now{background:var(--hot);border-color:var(--hot)}
+.sk-lib{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sk-tile{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sk-tile .sk-ic{width:40px;height:40px;border-radius:10px}
+.sk-tile .sk-ic svg{width:24px;height:24px}
+.sk-tile b{font-size:1.02rem;line-height:1.2}
+.sk-tile small{color:var(--muted);font-size:.78rem;font-weight:600}
+.sk-tile p{margin:0;font-size:.85rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sk-back{align-self:flex-start;margin:-6px 0 -8px;font-size:1rem}
+.sk-head{display:flex;gap:12px;align-items:center}
+.sk-head h2{font-size:1.75rem}
+.sk-facts{display:flex;flex-wrap:wrap;gap:6px}
+.sk-goal{margin:0;font-weight:500}
+.sk-warm{background:var(--sunk);border-radius:10px;padding:10px 12px;font-size:.88rem;color:var(--muted)}
+.sk-warm b{color:var(--ink)}
+.drills{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.drill{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.drill:first-child{border-top:0;padding-top:2px}
+.drill .ck{width:32px;height:32px;border-radius:50%;border:2px solid var(--field-line);background:transparent;flex:none;display:grid;place-items:center;padding:0;color:transparent;font-weight:700;margin-top:1px}
+.drill .ck[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
+.drill.on .drill-h b{color:var(--muted)}
+.drill-t{flex:1;min-width:0}
+.drill-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.drill-h b{font-size:1rem;line-height:1.25}
+.dose{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.drill p{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.sk-test{background:var(--hot-soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.sk-test p{margin:0;font-weight:500}
+.sk-tips{margin:0;padding-left:1.2rem;font-size:.88rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.small.armed-good{background:var(--good);border-color:var(--good);color:#fff}
+.sk-test-c .small{align-self:flex-start}
+.sk-won{background:var(--good-soft);border-color:var(--good)}
+.sk-won h2{color:var(--good)}
+.road{list-style:none;margin:0;padding:0}
+.road>li{border-top:1px solid var(--line)}
+.road>li:first-child{border-top:0}
+.rd{display:flex;gap:12px;width:100%;border:0;background:transparent;text-align:left;padding:10px 0;align-items:center}
+.rd-m{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--display);font-weight:700;border:2px solid var(--line);color:var(--muted)}
+.rd-m.done{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.rd-m.now{border-color:var(--hot);color:var(--hot);border-width:2.5px}
+.rd-t{flex:1;min-width:0}
+.rd-t b{display:block;line-height:1.2}
+.rd-t small{color:var(--muted);font-size:.82rem}
+.rd-chev{color:var(--muted);font-size:1.3rem;width:20px;text-align:center}
+.rd-body{padding:0 0 14px 42px;display:flex;flex-direction:column;gap:10px}
+.sk-sn{display:block;color:var(--muted);font-size:.78rem;font-weight:500}
+@media (max-width:360px){.sk-lib{grid-template-columns:1fr}.tabs button{font-size:.7rem}}
 </style>
 </head>
 <body>
@@ -333,6 +393,7 @@ textarea{resize:vertical}
     <button id="t-history" data-act="tab" data-v="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>History</button>
     <button id="t-progress" data-act="tab" data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/></svg>Progress</button>
     <button id="t-targets" data-act="tab" data-v="targets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Targets</button>
+    <button id="t-skills" data-act="tab" data-v="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg>Skills</button>
   </div>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Choose exercises" hidden></div>
@@ -344,7 +405,7 @@ textarea{resize:vertical}
 <script>
 (() => {
 const KG_LB = 2.20462;
-const APP_VERSION = "2.0";
+const APP_VERSION = "2.1";
 /* Gyms are the user's own list (Settings). A fresh install starts with Home only. */
 const DEFAULT_GYMS = [{id:"home", name:"Home", city:"", sub:"Your own equipment"}];
 const gymLabel = id => { const g = S.gyms.find(g => g.id === id); return g ? (g.city ? g.name + " " + g.city : g.name) : ""; };
@@ -775,7 +836,8 @@ const S = {
   mode:"local", ready:false, isOwner:true, cloudError:false, unit:"kg", gyms:[],
   workouts:[], targets:[], tab:"log", draft:null, picker:null, detail:null, tDraft:null, histGym:"all",
   prog:{ex:"", metric:"volume", gym:"auto"}, armed:null, saving:false,
-  settings:null, gDraft:null, restore:null
+  settings:null, gDraft:null, restore:null,
+  skills:[], skillOpen:null, skStage:null, skNote:null
 };
 const cloud = () => S.mode === "cloud";
 const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isFinite(n) ? n : 0; };
@@ -819,7 +881,7 @@ S.draft.unit = S.unit;
    Either way store.data = {workouts:{id:{...}}, targets:{id:{...}}, gyms:[...]} and S.workouts/S.targets/S.gyms are views on it. */
 const STORE_KEY = "repbook-data";
 const newId = () => { let s = ""; while (s.length < 20) s += Math.random().toString(36).slice(2); return s.slice(0, 20); };
-const freshData = () => ({workouts:{}, targets:{}, gyms:DEFAULT_GYMS.map(g => Object.assign({}, g))});
+const freshData = () => ({workouts:{}, targets:{}, skills:{}, gyms:DEFAULT_GYMS.map(g => Object.assign({}, g))});
 const store = {
   data:freshData(), db:null,
   loadLocal(){
@@ -827,12 +889,14 @@ const store = {
     this.data = d && typeof d === "object" ? d : {};
     if (!this.data.workouts || typeof this.data.workouts !== "object") this.data.workouts = {};
     if (!this.data.targets || typeof this.data.targets !== "object") this.data.targets = {};
+    if (!this.data.skills || typeof this.data.skills !== "object") this.data.skills = {};
     if (!Array.isArray(this.data.gyms)) this.data.gyms = DEFAULT_GYMS.map(g => Object.assign({}, g));
     this.publish();
   },
   publish(){
     S.workouts = Object.keys(this.data.workouts).map(id => Object.assign({id}, this.data.workouts[id]));
     S.targets = Object.keys(this.data.targets).map(id => Object.assign({id}, this.data.targets[id]));
+    S.skills = Object.keys(this.data.skills || {}).map(id => Object.assign({id}, this.data.skills[id]));
     S.gyms = this.data.gyms;
   },
   persist(){
@@ -1333,6 +1397,419 @@ function targetsView(){
   return h;
 }
 
+/* ================= skills: step-by-step programs =================
+   Each skill is a ladder of stages. A stage has a goal, drills for every session, and a test: pass it and the next stage opens.
+   Progress is one record per skill in the "skills" collection: {skill, stage, startedAt, sessions:[{d,s,n}], passed:[{s,d}], doneAt}. */
+const SKILL_CATS = {flex:"Flexibility", acro:"Acrobatics", strength:"Strength", balance:"Balance"};
+const SKILL_ICONS = {
+  flex:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M12 13L3 19M12 13l9 6M12 9l-5 3.5M12 9l5 3.5"/></svg>`,
+  acro:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13a8 8 0 1 1-2.6-7.4"/><path d="M18 2v4h-4"/><circle cx="12" cy="13" r="1.6" fill="currentColor"/></svg>`,
+  strength:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6v12M17.5 6v12M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>`,
+  balance:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="18" r="2"/><path d="M12 15.5V3M12 15l-4 6M12 15l4 6M3 21h18"/></svg>`
+};
+const DR = (n, dose, how) => ({n, dose, how});
+const STG = (name, goal, drills, test, tips) => ({name, goal, drills, test, tips:tips || []});
+const SKILLS = [
+  {id:"pancake", name:"Pancake stretch", cat:"flex", freq:3, time:"3–6 months",
+   blurb:"Sit in a wide straddle and fold forward until your chest rests on the floor. It takes flexible inner thighs and hamstrings, and strength at the end of that range.",
+   warm:"5 min of easy cardio, then 10 bodyweight squats and 10 leg swings each way. Stretch warm, never cold.",
+   stages:[
+    STG("Foundations", "Loosen hamstrings and inner thighs separately before you combine them.", [
+      DR("Seated pike fold", "3 × 45 s", "Legs together and straight, toes up. Hinge from the hips with a long back and reach for your shins or feet."),
+      DR("Frog stretch", "3 × 45 s", "On hands and knees, slide your knees wide with your shins parallel. Rock your hips slowly back and forth."),
+      DR("Straddle sit", "3 × 60 s", "Sit as wide as is comfortable, hands behind you, and push your chest tall. Sit on a cushion if your lower back rounds."),
+      DR("Cossack squat", "3 × 6 each side", "Wide stance. Shift down onto one bent leg while the other stays straight with its toes up.")],
+     "In a seated pike your fingertips reach your toes with straight knees, and you can sit upright in a straddle of about 90° without rounding your back.",
+     ["Stretch to about 6 out of 10 discomfort. Sharp or nerve-like pain means back off.", "Breathe out as you sink deeper. Holding your breath tightens everything."]),
+    STG("Active straddle", "Open the straddle wider and learn to fold from the hips with a flat back.", [
+      DR("Standing straddle good morning", "3 × 10", "Feet wide, hands behind your head. Hinge forward with a flat back until you feel your inner hamstrings, then stand up. Hold a light plate once it's easy."),
+      DR("Elevated pancake hold", "3 × 45 s", "Sit on a folded mat or cushion in your widest straddle, walk your hands forward and hold. Knees point at the ceiling."),
+      DR("Contract–relax straddle", "3 rounds", "In the fold, press your heels into the floor hard for 5 s, relax, then sink a little deeper and hold 10 s."),
+      DR("Straddle leg lifts", "3 × 8 each side", "Sit tall in a straddle, hands on the floor beside one knee, and lift that straight leg off the floor.")],
+     "In a straddle of about 110° you can put both palms flat on the floor in front of you while keeping your back flat.",
+     ["Lead with your belly button, not your head.", "Kneecaps stay pointing up. Letting them roll forward cheats the stretch and strains the knee."]),
+    STG("Loaded fold", "Add load so the end range gets strong, and bring your forearms to the floor.", [
+      DR("Seated weighted good morning", "3 × 8", "Sit in a straddle holding a 2.5–10 kg plate at your chest. Fold forward slowly with a flat back and sit back up."),
+      DR("Wall straddle", "1 × 3 min", "Lie on your back with your seat against a wall, legs up, and let them fall wide. Gravity does the work; just breathe."),
+      DR("Contract–relax pancake", "3 rounds", "As before, now aiming to lower your elbows toward the floor on each relax."),
+      DR("Pancake hover", "3 × 5", "In your deepest fold, lift your hands off the floor for 3 s without rising. Builds strength right at the bottom.")],
+     "Your forearms rest on the floor in a straddle of about 120°, without your knees rolling in.",
+     ["Keep the weight light. The goal is control at the bottom, not a heavy lift."]),
+    STG("Chest down", "Close the last gap until your chest touches the floor.", [
+      DR("Weighted pancake hold", "3 × 30 s", "Hold your deepest fold with a light plate resting on your upper back."),
+      DR("Contract–relax pancake", "4 rounds", "Press heels down 5 s, relax, sink deeper and hold 10 s."),
+      DR("Wall straddle", "1 × 3 min", "Legs up the wall, falling wide."),
+      DR("Pancake hover", "3 × 8", "Hands lift for 3 s at the bottom of the fold.")],
+     "Chest touches the floor (a thin cushion is fine) in a wide straddle, held for 10 s.",
+     ["Once you have it, one session a week keeps it."])
+   ]},
+  {id:"macaco", name:"Macaco", cat:"acro", freq:3, time:"2–6 months",
+   blurb:"The capoeira back flip on one hand: from a low squat you reach one hand back and swing your legs up and over, landing on your feet. It needs a good bridge, strong wrists and confidence going backwards.",
+   warm:"Wrist circles both ways, 10 cat–cows, 10 arm circles and 5 slow bridges. Practise on grass or a mat until stage 5.",
+   stages:[
+    STG("Foundations", "Build the bridge, wrist strength and the low crouch the macaco starts from.", [
+      DR("Bridge hold", "3 × 20 s", "Lie on your back, hands by your ears with fingers toward your shoulders, and push up into an arch. Straighten your arms as far as you can."),
+      DR("Deep squat (cocorinha)", "3 × 45 s", "Heels down, chest up, one arm guarding your face. This is where the macaco starts."),
+      DR("Wall kick-up", "5 attempts", "Hands a hand-width from a wall, kick up one leg after the other until your heels touch the wall. Get used to being upside down."),
+      DR("Wrist rocks", "2 × 15", "Hands flat on the floor, fingers forward, then backward. Rock your weight over them gently.")],
+     "You can hold a bridge for 20 s with arms nearly straight, and kick up to the wall without hesitation.",
+     ["If the bridge is your weak point, add the Bridge skill alongside this one."]),
+    STG("Reach back", "Learn to drop a hand behind you and take your weight on it while turning.", [
+      DR("Squat reach-back", "3 × 5 each side", "From the deep squat, sit back and place one hand on the floor behind you, fingers pointing away from you, while the other arm guards your face. Come back up."),
+      DR("Crab reach", "3 × 5 each side", "From the reach-back, push your hips up and swing the free arm over your head so your chest turns to the ceiling. Hold 2 s."),
+      DR("Bridge hold", "3 × 30 s", "Push your chest over your hands.")],
+     "From a squat you can reach back, lift into a crab reach with your chest facing up, and return smoothly 5 times on each side.",
+     ["Look at the hand you're reaching to. Your head leads the turn."]),
+    STG("Over with two hands", "Get your legs over the top with extra support before you trust one hand.", [
+      DR("Bridge kick-over", "5 × each leg", "From a bridge, shift your shoulders over your hands, kick one leg up and over and land on that foot. A slight downhill slope makes it easier."),
+      DR("Two-hand macaco", "5 × each side", "From the squat, sit back and place both hands behind you, push with your legs and swing them up and over your hands to land on your feet."),
+      DR("Squat reach-back", "2 × 5 each side", "Keep drilling the entry.")],
+     "You can land 5 two-hand macacos on each side without collapsing onto your head.",
+     ["A spotter's hand under your lower back makes the first ones far less scary.", "Push hard with your legs. Most failed attempts lack speed, not flexibility."]),
+    STG("One hand", "Commit to one hand and turn through the move.", [
+      DR("One-hand macaco on a mat", "5 × each side", "Squat, look back over your shoulder, reach one hand back, drive hard with your legs and swing the far leg up and over. The free arm stays near your head."),
+      DR("Two-hand macaco", "3 × each side", "Warm into it before the one-hand attempts."),
+      DR("Bridge hold", "2 × 30 s", "Keep the shoulders open.")],
+     "You can land 5 one-hand macacos on each side on a mat, landing on your feet in control.",
+     ["The legs travel over the hand diagonally, not straight back."]),
+    STG("Flow", "Do it on any ground and link it into movement.", [
+      DR("Macaco on a hard floor", "5 × each side", "Same move, now on grass or a gym floor."),
+      DR("Walking macaco", "5 × each side", "Walk, drop straight into the squat and go into the macaco without pausing."),
+      DR("Back-to-back macacos", "3 × 2", "Land the first one and go straight into the second.")],
+     "You can do macacos on both sides on a hard floor and link two in a row.",
+     ["You've learned it. Keep it alive with a few reps each week."])
+   ]},
+  {id:"front-split", name:"Front split", cat:"flex", freq:4, time:"3–6 months",
+   blurb:"One leg forward, one back, hips square and flat on the floor. It stretches the hamstrings of the front leg and the hip flexors of the back leg.",
+   warm:"5 min of easy cardio, 10 lunges each side and 10 leg swings forward and back.",
+   stages:[
+    STG("Foundations", "Open the front-leg hamstring and the back-leg hip flexor on their own.", [
+      DR("Half split", "3 × 45 s each side", "Kneel, straighten the front leg with toes up and hinge forward over it with a flat back."),
+      DR("Low lunge", "3 × 45 s each side", "Back knee on a pad, sink your hips forward and squeeze the back glute."),
+      DR("Seated pike fold", "2 × 45 s", "Legs together, hinge from the hips.")],
+     "In the half split your hands reach the floor beside your front shin with a flat back.",
+     ["Squeeze the back glute in every lunge. It protects the lower back and deepens the stretch."]),
+    STG("Couch and blocks", "Take the stretch deeper with support under you.", [
+      DR("Couch stretch", "2 × 60 s each side", "Back knee in the corner of a sofa or wall with the shin up the wall, front foot forward. Lift your chest slowly."),
+      DR("Split on blocks", "3 × 45 s each side", "Slide into the split with yoga blocks or books under your hands, hips square. Stop where you can still breathe calmly."),
+      DR("Contract–relax half split", "3 rounds each side", "Press the front heel into the floor 5 s, relax, fold deeper and hold 10 s.")],
+     "Your hips are within a hand-width (about 15 cm) of the floor in the split, hands on blocks.",
+     ["Square hips matter more than depth. Back hip forward, front hip back."]),
+    STG("Close the gap", "Bring your hips to a cushion and build control in the bottom.", [
+      DR("Split slides", "3 × 5 each side", "On a smooth floor with a towel under your front heel, slide down slowly and use your hands to come back up."),
+      DR("Supported split hold", "3 × 60 s each side", "A cushion under your hips takes some weight so you can relax into it."),
+      DR("Standing leg raise", "3 × 8 each leg", "Lift a straight leg forward as high as you can with no help and hold 2 s."),
+      DR("Couch stretch", "1 × 60 s each side", "Keep the hip flexors open.")],
+     "Hips touch a thin cushion in the split, square, for 20 s on each side.",
+     []),
+    STG("Full split", "Sit flat on the floor and own the position.", [
+      DR("Floor split hold", "3 × 60 s each side", "Hips square, hands light on the floor or on your hips."),
+      DR("Contract–relax split", "3 rounds each side", "Press the front heel and back knee into the floor 5 s, relax and sink."),
+      DR("Standing leg raise", "3 × 8 each leg", "Strength through the new range.")],
+     "Full split flat on the floor, hips square, 30 s each side.",
+     ["Your second side is usually weeks behind. Give it an extra set."])
+   ]},
+  {id:"bridge", name:"Full bridge", cat:"flex", freq:3, time:"2–4 months",
+   blurb:"The back bridge (wheel): arms and legs straight, chest pushed over your hands. It opens the shoulders and spine and is the base for most acrobatics.",
+   warm:"10 cat–cows, 10 arm circles, 10 glute bridges.",
+   stages:[
+    STG("Foundations", "Open the shoulders and hip flexors and wake up the glutes.", [
+      DR("Glute bridge", "3 × 12", "Lie on your back, feet flat, and squeeze your glutes to lift your hips. Hold 2 s at the top."),
+      DR("Puppy pose", "3 × 45 s", "Kneel, walk your hands forward and sink your chest toward the floor with hips over knees."),
+      DR("Kneeling hip flexor stretch", "2 × 45 s each side", "Back knee down, tuck your pelvis under and shift forward."),
+      DR("Cobra", "3 × 30 s", "Lie face down, hands under your shoulders, and press your chest up with relaxed glutes.")],
+     "In puppy pose your chest reaches close to the floor, and in a glute bridge your hips fully straighten.",
+     []),
+    STG("Elevated bridge", "Learn the push-up with your hands raised, which is kinder to the shoulders.", [
+      DR("Elevated bridge", "3 × 15 s", "Feet on the floor, hands on a low step or sturdy box behind your head, push up into an arch."),
+      DR("Puppy pose", "2 × 45 s", "Sink the chest."),
+      DR("Glute bridge", "2 × 12", "Squeeze at the top.")],
+     "You can push up into a bridge from the floor and hold it for 10 s, even with bent arms.",
+     ["Hands next to your ears, fingers pointing to your shoulders."]),
+    STG("Floor bridge", "Straighten the arms and move your shoulders over your hands.", [
+      DR("Bridge hold", "4 × 20 s", "Push the floor away and try to bring your shoulders over your wrists."),
+      DR("Bridge rocks", "3 × 8", "In the bridge, rock your shoulders forward past your hands and back."),
+      DR("Puppy pose", "2 × 45 s", "Shoulder opener.")],
+     "Arms straight in a floor bridge for 20 s.",
+     ["Push through the legs as well as the arms; legs straightening shifts the chest over the hands."]),
+    STG("Straight-arm bridge", "Hold a tall bridge and learn to enter it from standing.", [
+      DR("Bridge hold, feet closer", "3 × 30 s", "Walk your feet a little closer to your hands each week while keeping arms straight."),
+      DR("Wall walk-down", "3 × 3", "Stand an arm's length from a wall, back to it. Arch back, walk your hands down the wall into a bridge, then walk back up."),
+      DR("Bridge rocks", "2 × 8", "Shoulders past the hands.")],
+     "Straight arms, shoulders over your wrists and legs nearly straight for 30 s, and you can walk down the wall into it.",
+     ["You've got it. The next step is the macaco or a back walkover."])
+   ]},
+  {id:"handstand", name:"Handstand", cat:"balance", freq:5, time:"4–12 months",
+   blurb:"A freestanding handstand, straight line from wrists to toes. Short, frequent sessions beat long ones: 10–15 minutes most days.",
+   warm:"Wrist circles, wrist rocks forward and back, 10 scapula push-ups.",
+   stages:[
+    STG("Foundations", "Build wrist, shoulder and core strength for holding your body upside down.", [
+      DR("Plank hold", "3 × 45 s", "Straight line from head to heels, push the floor away."),
+      DR("Box pike hold", "3 × 30 s", "Feet on a box or sofa, hips over your shoulders, arms straight, push tall."),
+      DR("Hollow body hold", "3 × 30 s", "On your back, lower back pressed down, arms and legs lifted.")],
+     "You can hold the box pike with straight arms for 30 s and a hollow hold for 30 s.",
+     []),
+    STG("Wall handstand", "Get comfortable and straight upside down with the wall's help.", [
+      DR("Chest-to-wall handstand", "4 × 30 s", "Walk your feet up the wall facing it, hands a hand-width from the wall, body straight. Push tall through the shoulders."),
+      DR("Wall shoulder taps", "3 × 6", "In the chest-to-wall handstand, lift one hand to tap the other shoulder."),
+      DR("Hollow body hold", "2 × 30 s", "Core for the straight line.")],
+     "A chest-to-wall handstand held for 60 s, straight from wrists to toes.",
+     ["Ribs in, glutes tight, look at the floor between your hands."]),
+    STG("Balance drills", "Learn to balance with your fingers and to fall safely.", [
+      DR("Toe pulls", "5 × 10 s", "In a chest-to-wall handstand, pull one or both feet off the wall and balance with your fingertips."),
+      DR("Cartwheel bail", "5 × each side", "From a kick-up, turn one hand forward and step out to the side. Practise until it's automatic."),
+      DR("Kick-ups to the wall", "10 attempts", "Back to the wall, kick up softly so your heels just touch.")],
+     "You can pull both feet off the wall and balance for 5 s, and bail safely by cartwheeling out.",
+     ["Too far over: press the fingers. Falling back: press the heels of your palms."]),
+    STG("Freestanding", "Kick up in the open and catch the balance.", [
+      DR("Freestanding kick-ups", "15 attempts", "Kick up away from the wall. Fingers stop you falling over, palm heels stop you coming back."),
+      DR("Chest-to-wall handstand", "2 × 45 s", "Keep the line strong.")],
+     "A 10 s freestanding handstand, three times in one session.",
+     ["Log your best hold in the note. It climbs in jumps, not steadily."]),
+    STG("Solid hold", "Stretch the hold until it's reliable.", [
+      DR("Freestanding kick-ups", "15 attempts", "Aim for longer holds, not more attempts."),
+      DR("Toe pulls", "3 × 20 s", "Fine-tune balance.")],
+     "A 30 s freestanding handstand.",
+     ["You've got it. Next skills to try: L-sit or a press to handstand."])
+   ]},
+  {id:"pistol", name:"Pistol squat", cat:"strength", freq:3, time:"1–3 months",
+   blurb:"A full single-leg squat with the other leg held straight out in front. Needs strength, balance and ankle mobility.",
+   warm:"10 bodyweight squats, 10 ankle rocks each side, 30 s deep squat.",
+   stages:[
+    STG("Foundations", "Build depth and single-leg strength.", [
+      DR("Deep squat hold", "3 × 45 s", "Heels down, chest up, sit all the way down."),
+      DR("Single-leg sit to stand", "3 × 6 each leg", "Stand on one leg in front of a chair, lower slowly to sit, then stand up on the same leg."),
+      DR("Knee-to-wall ankle stretch", "2 × 10 each side", "Foot a few cm from a wall, drive your knee to the wall with the heel down. Move back as it gets easy.")],
+     "5 single-leg sit to stands from a chair on each leg.",
+     []),
+    STG("Lower box", "Go deeper on one leg and learn the counterbalance.", [
+      DR("Single-leg box squat", "3 × 6 each leg", "Lower to a box about shin height. Go lower when it's easy."),
+      DR("Counterbalance pistol negative", "3 × 3 each leg", "Hold a 2.5–5 kg plate out in front and lower over 5 s to the bottom. Stand up on two legs.")],
+     "5 controlled reps to a box about shin height on each leg.",
+     ["The weight in front makes balance much easier, so use it."]),
+    STG("Assisted pistol", "Full depth, with a little help on the way up.", [
+      DR("Assisted pistol", "3 × 5 each leg", "Hold a door frame or pole lightly and use it only as much as you need."),
+      DR("Pistol negative", "3 × 3 each leg", "No support. Lower over 5 s, then stand on both legs."),
+      DR("Counterbalance pistol", "3 × 3 each leg", "Full rep down and up holding a light plate.")],
+     "One unassisted pistol squat on each leg.",
+     []),
+    STG("Full pistol", "Make it solid and repeatable.", [
+      DR("Pistol squat", "3 × 3–5 each leg", "Controlled down, no bounce at the bottom.")],
+     "3 sets of 5 pistol squats on each leg.",
+     ["Log pistols as a regular exercise from here, and add weight to keep progressing."])
+   ]},
+  {id:"pull-up", name:"First pull-up", cat:"strength", freq:3, time:"1–4 months",
+   blurb:"From zero to five clean pull-ups: chin over the bar from a dead hang, no kipping.",
+   warm:"10 arm circles, 10 band pull-aparts or scapula push-ups, 20 s dead hang.",
+   stages:[
+    STG("Foundations", "Build grip and learn to pull with your back.", [
+      DR("Dead hang", "3 × 30 s", "Hang from the bar with straight arms."),
+      DR("Scapula pulls", "3 × 8", "Hanging with straight arms, pull your shoulder blades down so your body rises a little."),
+      DR("Inverted row", "3 × 8", "Under a low bar or sturdy table, body straight, pull your chest to the bar.")],
+     "You can hang for 45 s and do 10 inverted rows with a straight body.",
+     []),
+    STG("Negatives", "Get strong on the way down and with help on the way up.", [
+      DR("Negative pull-up", "4 × 3", "Jump or step up to chin over the bar, then lower over 5 s."),
+      DR("Band-assisted pull-up", "3 × 6", "A band on the bar under your knee or foot, or the assisted pull-up machine."),
+      DR("Inverted row", "3 × 10", "Lower the bar to make it harder.")],
+     "3 negatives that each take 8 s, controlled all the way down.",
+     ["Lower slowly through the bottom too. That is where most people drop."]),
+    STG("First rep", "Turn the strength into your first full pull-up.", [
+      DR("Pull-up attempt", "5 × 1", "Full rep from a dead hang. Rest 2 min between tries."),
+      DR("Flexed-arm hang", "3 × 15 s", "Hold with your chin over the bar."),
+      DR("Negative pull-up", "3 × 3", "5 s each.")],
+     "One full pull-up from a dead hang, chin over the bar.",
+     []),
+    STG("Three to five", "Build to five in a row.", [
+      DR("Pull-up sets", "4 × max", "Stop one rep before failure. Rest 2–3 min."),
+      DR("Negative pull-up", "2 × 3", "Extra volume at the end.")],
+     "5 pull-ups in a row.",
+     ["Log pull-ups as a regular exercise from here so Progress and Targets pick them up."])
+   ]},
+  {id:"l-sit", name:"L-sit", cat:"strength", freq:4, time:"1–3 months",
+   blurb:"Supporting yourself on straight arms with your legs held straight out in front, parallel to the floor.",
+   warm:"Wrist circles, 10 scapula push-ups, 30 s seated pike stretch.",
+   stages:[
+    STG("Foundations", "Build the support position and compression strength.", [
+      DR("Support hold", "3 × 20 s", "On parallettes, two chairs or dip bars: arms locked, shoulders pushed down away from your ears."),
+      DR("Tuck hold", "3 × 10 s", "In the support, lift your knees to your chest."),
+      DR("Seated leg lifts", "3 × 10", "Sit with legs straight, hands beside your knees, and lift your heels off the floor.")],
+     "A 30 s support hold with locked elbows and a 10 s tuck hold.",
+     []),
+    STG("Tuck to one leg", "Start straightening the legs.", [
+      DR("Tuck L-sit", "4 × 15 s", "Knees to chest, shoulders down."),
+      DR("One-leg L-sit", "3 × 10 s each leg", "One leg straight out, the other tucked."),
+      DR("Seated leg lifts", "3 × 10", "Lift higher each week.")],
+     "A one-leg L-sit for 10 s on each side.",
+     []),
+    STG("L-sit", "Both legs straight.", [
+      DR("L-sit hold", "5 × 5–10 s", "Legs straight and together, toes pointed."),
+      DR("Seated pike fold", "2 × 45 s", "Hamstring flexibility makes straight legs easier."),
+      DR("Seated leg lifts", "3 × 10", "Compression strength.")],
+     "A 10 s L-sit with straight legs at hip height.",
+     []),
+    STG("Long hold", "Build the hold to 30 seconds.", [
+      DR("L-sit hold", "4 × max", "Stop when the legs drop below level.")],
+     "A 30 s L-sit.",
+     ["Next challenge: the V-sit, or an L-sit on the floor."])
+   ]}
+];
+const skillDef = id => SKILLS.find(s => s.id === id);
+
+const skillRec = id => S.skills.find(s => s.skill === id || s.id === id);
+const skillIcon = (cat, cls) => `<span class="sk-ic ${cat}${cls ? " " + cls : ""}" aria-hidden="true">${SKILL_ICONS[cat] || SKILL_ICONS.flex}</span>`;
+const skSessions = r => Array.isArray(r && r.sessions) ? r.sessions : [];
+const skWeek = r => { const ws = weekStart(today()); return skSessions(r).filter(x => weekStart(x.d) === ws); };
+const skLast = r => skSessions(r).reduce((a, x) => x.d > a ? x.d : a, "");
+const skDone = (def, r) => r && r.stage >= def.stages.length;
+const skCur = (def, r) => Math.min(r ? r.stage : 0, def.stages.length - 1);
+const relDay = d => { const n = daysBetween(d, today()); return n === 0 ? "today" : n === 1 ? "yesterday" : n < 7 ? `${n} days ago` : fmtShort(d); };
+/* Ticked drills are a scratchpad for today only. */
+function skChecks(){ const c = ls.get("repbook-skill-checks"); return c && c.date === today() ? c : {date:today()}; }
+function skStepBar(def, r){
+  const cur = r ? r.stage : -1;
+  return `<div class="sk-steps" role="img" aria-label="${r ? Math.min(r.stage, def.stages.length) : 0} of ${def.stages.length} stages passed">${def.stages.map((_, i) => `<i class="${i < cur ? "done" : i === cur ? "now" : ""}"></i>`).join("")}</div>`;
+}
+function skillCard(def){
+  const r = skillRec(def.id), done = skDone(def, r), cur = skCur(def, r), wk = skWeek(r).length, last = skLast(r);
+  const pill = done ? `<span class="pill done">Learned</span>` : `<span class="pill ${wk >= def.freq ? "done" : wk ? "track" : ""}">${wk}/${def.freq} this week</span>`;
+  return `<button class="card sk-card" data-act="sk-open" data-id="${def.id}">
+    <div class="tg-top">${skillIcon(def.cat)}<div class="tg-name"><b>${esc(def.name)}</b><small>${done ? "All " + def.stages.length + " stages passed" : `Stage ${cur + 1} of ${def.stages.length} · ${esc(def.stages[cur].name)}`}</small></div>${pill}</div>
+    ${skStepBar(def, r)}
+    <div class="tg-nums"><span>${last ? "Last practised " + relDay(last) : "Not practised yet"}</span><span>${skSessions(r).length} session${skSessions(r).length === 1 ? "" : "s"}</span></div>
+  </button>`;
+}
+function skillTile(def){
+  return `<button class="sk-tile" data-act="sk-open" data-id="${def.id}">${skillIcon(def.cat)}<b>${esc(def.name)}</b><small>${SKILL_CATS[def.cat]} · ${def.stages.length} stages · ${esc(def.time)}</small><p>${esc(def.blurb)}</p></button>`;
+}
+function skillsView(){
+  if (S.skillOpen) { const def = skillDef(S.skillOpen); if (def) return skillDetail(def); S.skillOpen = null; }
+  let h = notices();
+  const mine = SKILLS.filter(d => skillRec(d.id)), rest = SKILLS.filter(d => !skillRec(d.id));
+  mine.sort((a, b) => (skDone(a, skillRec(a.id)) ? 1 : 0) - (skDone(b, skillRec(b.id)) ? 1 : 0));
+  if (!mine.length) h += `<section class="card"><div class="card-h"><h2>Learn a skill</h2></div><p class="st-note">Pick a skill below. Rep Book breaks it into stages, tells you exactly what to practise each session, and moves you on when you pass the stage's test.</p></section>`;
+  else h += `<h3 class="wk">Learning<span>${mine.length}</span></h3>` + mine.map(skillCard).join("");
+  if (rest.length) h += `<h3 class="wk">${mine.length ? "Add a skill" : "Skills"}<span>${rest.length}</span></h3><div class="sk-lib">${rest.map(skillTile).join("")}</div>`;
+  return h;
+}
+function drillList(def, st, r, cur, interactive){
+  const checked = interactive ? (skChecks()[def.id + ":" + cur] || []) : [];
+  return `<ul class="drills">${st.drills.map((x, i) => { const on = checked.includes(i);
+    return `<li class="drill${on ? " on" : ""}">${interactive ? `<button class="ck" data-act="sk-check" data-i="${i}" aria-pressed="${on}" aria-label="Done: ${esc(x.n)}">✓</button>` : ""}
+      <div class="drill-t"><div class="drill-h"><b>${esc(x.n)}</b><span class="dose">${esc(x.dose)}</span></div><p>${esc(x.how)}</p></div></li>`; }).join("")}</ul>`;
+}
+function skillDetail(def){
+  const r = skillRec(def.id), done = skDone(def, r), cur = skCur(def, r), st = def.stages[cur], n = def.stages.length;
+  const back = `<button class="link sk-back" data-act="sk-back">‹ All skills</button>`;
+  // header: what it is, how often, where you are
+  let h = back + `<section class="card">
+    <div class="sk-head">${skillIcon(def.cat, "lg")}<div><h2>${esc(def.name)}</h2><span class="eyebrow">${SKILL_CATS[def.cat]}</span></div></div>
+    <p class="st-note">${esc(def.blurb)}</p>
+    <div class="sk-facts"><span class="chip">${def.freq}× a week</span><span class="chip">${n} stages</span><span class="chip">Usually ${esc(def.time)}</span></div>`;
+  if (r) {
+    const ws = weekStart(today()), days = new Set(skSessions(r).map(x => x.d)), t = today();
+    const strip = ["M","T","W","T","F","S","S"].map((d, i) => { const k = addDays(ws, i); return `<div class="day${days.has(k) ? " on" : ""}${k === t ? " today" : ""}"><i></i>${d}</div>`; }).join("");
+    h += skStepBar(def, r) + `<div class="card-h"><span class="eyebrow">This week · ${skWeek(r).length} of ${def.freq}</span><span class="eyebrow">Started ${fmtShort(r.startedAt)}</span></div><div class="week">${strip}</div>`;
+  } else h += `<button class="primary" data-act="sk-start" data-id="${def.id}" ${S.saving ? "disabled" : ""}>Start learning</button>`;
+  h += `</section>`;
+
+  if (done) h += `<section class="card sk-won"><div class="card-h"><h2>Learned ✓</h2><span class="eyebrow">${r.doneAt ? fmtShort(r.doneAt) : ""}</span></div><p class="st-note">You passed every stage. Keep it with one or two sessions a week using the drills below, and log them here.</p></section>`;
+
+  // the current stage: today's session
+  if (r) {
+    const loggedToday = skSessions(r).find(x => x.d === today());
+    h += `<section class="card" aria-label="Today's session">
+      <div class="card-h"><h2>${done ? "Maintenance" : `Stage ${cur + 1} · ${esc(st.name)}`}</h2><span class="eyebrow">${done ? "" : "Now"}</span></div>
+      <p class="sk-goal">${esc(st.goal)}</p>
+      ${def.warm ? `<div class="sk-warm"><b>Warm up first.</b> ${esc(def.warm)}</div>` : ""}
+      ${drillList(def, st, r, cur, true)}
+      <label class="field"><span>Note for today (optional)</span><input id="sk-note" data-sk="note" maxlength="300" placeholder="e.g. fingertips 5 cm off the floor" value="${esc(S.skNote != null ? S.skNote : loggedToday ? loggedToday.n || "" : "")}"></label>
+      <button class="primary" data-act="sk-log" ${S.saving ? "disabled" : ""}>${loggedToday ? "Update today's note" : "Log today's practice"}</button>
+      ${loggedToday ? `<p class="help" style="text-align:center">Logged today ✓ · <button class="link" data-act="sk-unlog">Undo</button></p>` : ""}
+    </section>`;
+    if (!done) h += `<section class="card sk-test-c"><div class="card-h"><h2>Stage test</h2><span class="eyebrow">to unlock ${cur + 1 < n ? "stage " + (cur + 2) : "the finish"}</span></div>
+      <div class="sk-test"><span class="eyebrow">Move on when</span><p>${esc(st.test)}</p></div>
+      <button class="small${S.armed === "sk-pass" ? " armed-good" : ""}" data-act="sk-pass">${S.armed === "sk-pass" ? "Tap again to confirm" : "I passed the test"}</button>
+      ${st.tips.length ? `<ul class="sk-tips">${st.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</section>`;
+  }
+
+  // the roadmap: every stage, tap to read it
+  const open = S.skStage == null ? (r ? -1 : 0) : S.skStage;
+  h += `<section class="card"><div class="card-h"><h2>Roadmap</h2><span class="eyebrow">${r ? Math.min(r.stage, n) : 0} of ${n} passed</span></div><ol class="road">${def.stages.map((s, i) => {
+    const passed = r && i < r.stage, now = r && i === r.stage, when = r && (r.passed || []).find(p => p.s === i);
+    return `<li><button class="rd" data-act="sk-stage" data-i="${i}" aria-expanded="${open === i}"><span class="rd-m${passed ? " done" : now ? " now" : ""}">${passed ? "✓" : i + 1}</span><span class="rd-t"><b>${esc(s.name)}</b><small>${passed ? "Passed" + (when ? " " + fmtShort(when.d) : "") : now ? "You are here" : esc(s.goal)}</small></span><span class="rd-chev" aria-hidden="true">${open === i ? "−" : "+"}</span></button>
+      ${open === i ? `<div class="rd-body"><p class="sk-goal">${esc(s.goal)}</p>${drillList(def, s, r, i, false)}<div class="sk-test"><span class="eyebrow">Move on when</span><p>${esc(s.test)}</p></div>${s.tips.length ? `<ul class="sk-tips">${s.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>` : ""}</li>`; }).join("")}</ol></section>`;
+
+  if (r) {
+    const notes = skSessions(r).slice().sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 8);
+    if (notes.length) h += `<section class="card"><div class="card-h"><h2>Recent sessions</h2><span class="eyebrow">${skSessions(r).length} total</span></div><ul class="lines">${notes.map(x => `<li><span>${fmtDate(x.d)}<small class="sk-sn">Stage ${Math.min(x.s, n - 1) + 1}</small></span><span>${x.n ? esc(x.n) : "—"}</span></li>`).join("")}</ul></section>`;
+    h += `<div class="actions" style="border:0;justify-content:center">
+      ${r.stage > 0 ? `<button class="small${S.armed === "sk-down" ? " armed" : ""}" data-act="sk-down">${S.armed === "sk-down" ? "Tap again to go back" : "Back one stage"}</button>` : ""}
+      <button class="small danger${S.armed === "sk-del" ? " armed" : ""}" data-act="sk-del">${S.armed === "sk-del" ? "Tap again: delete progress" : "Stop learning"}</button></div>`;
+  }
+  return h;
+}
+async function skSave(def, rec){
+  if (S.saving) return false;
+  S.saving = true;
+  try { await store.put("skills", def.id, rec); return true; }
+  catch(e) { toast(errMsg(e)); return false; }
+  finally { S.saving = false; }
+}
+const skData = r => ({skill:r.skill, stage:r.stage, startedAt:r.startedAt, sessions:skSessions(r).map(x => Object.assign({}, x)), passed:(r.passed || []).map(x => Object.assign({}, x)), doneAt:r.doneAt || "", createdAt:r.createdAt || Date.now()});
+async function skillAct(act, b){
+  const def = skillDef(S.skillOpen || b.dataset.id); if (!def) return;
+  const r = skillRec(def.id);
+  switch (act) {
+    case "sk-start":
+      if (r) return;
+      if (await skSave(def, {skill:def.id, stage:0, startedAt:today(), sessions:[], passed:[], doneAt:"", createdAt:Date.now()})) { S.skStage = null; toast(def.name + " added. Stage 1 is open."); }
+      render(); window.scrollTo(0, 0); break;
+    case "sk-log": {
+      if (!r) return;
+      const d = skData(r), note = String(S.skNote != null ? S.skNote : "").trim().slice(0, 300), cur = skCur(def, r);
+      const ex = d.sessions.find(x => x.d === today());
+      if (ex) { if (S.skNote != null) ex.n = note; } else d.sessions.push({d:today(), s:cur, n:note});
+      if (await skSave(def, d)) { S.skNote = null; toast(ex ? "Note updated" : `Session logged · ${skWeek(d).length} of ${def.freq} this week`); }
+      render(); break;
+    }
+    case "sk-unlog": {
+      if (!r) return;
+      const d = skData(r); d.sessions = d.sessions.filter(x => x.d !== today());
+      if (await skSave(def, d)) { S.skNote = null; toast("Today's session removed"); }
+      render(); break;
+    }
+    case "sk-check": {
+      const c = skChecks(), k = def.id + ":" + skCur(def, r), i = +b.dataset.i, list = c[k] || [];
+      c[k] = list.includes(i) ? list.filter(x => x !== i) : list.concat(i);
+      ls.set("repbook-skill-checks", c);
+      if (c[k].length === def.stages[skCur(def, r)].drills.length && !skSessions(r).some(x => x.d === today())) toast("All drills done. Log the session below.");
+      render(); break;
+    }
+    case "sk-pass": {
+      if (!r || skDone(def, r)) return;
+      if (S.armed !== "sk-pass") return arm("sk-pass");
+      S.armed = null;
+      const d = skData(r); d.passed = d.passed.filter(p => p.s !== d.stage).concat({s:d.stage, d:today()}); d.stage += 1;
+      if (d.stage >= def.stages.length) d.doneAt = today();
+      if (await skSave(def, d)) toast(d.doneAt ? `You learned the ${def.name.toLowerCase()}!` : `Stage ${d.stage + 1} unlocked: ${def.stages[d.stage].name}`);
+      S.skStage = null; render(); window.scrollTo(0, 0); break;
+    }
+    case "sk-down": {
+      if (!r || r.stage < 1) return;
+      if (S.armed !== "sk-down") return arm("sk-down");
+      S.armed = null;
+      const d = skData(r); d.stage -= 1; d.doneAt = ""; d.passed = d.passed.filter(p => p.s < d.stage);
+      if (await skSave(def, d)) toast(`Back to stage ${d.stage + 1}`);
+      render(); break;
+    }
+    case "sk-del":
+      if (!r) return;
+      if (S.armed !== "sk-del") return arm("sk-del");
+      S.skillOpen = null; await remove("skills/" + (r.id || def.id), def.name); window.scrollTo(0, 0); break;
+  }
+}
+
 /* ---------- exercise picker ---------- */
 function pickerList(){
   const p = S.picker, q = norm(p.q);
@@ -1446,9 +1923,9 @@ function closeDetail(){ stopAnim(); S.detail = null; S.restore = null; $("detail
 function render(){
   const a = document.activeElement, fid = a && a.id && $("main").contains(a) ? a.id : null;
   let sel = null; try { if (fid && a.selectionStart != null) sel = [a.selectionStart, a.selectionEnd]; } catch(e){}
-  const v = S.tab === "history" ? historyView() : S.tab === "progress" ? progressView() : S.tab === "targets" ? targetsView() : logView();
+  const v = S.tab === "history" ? historyView() : S.tab === "progress" ? progressView() : S.tab === "targets" ? targetsView() : S.tab === "skills" ? skillsView() : logView();
   $("main").innerHTML = (!S.ready && S.tab !== "log") ? `<p class="meta" style="text-align:center;padding:24px">Loading your log…</p>` : v;
-  ["log","history","progress","targets"].forEach(t => { const b = $("t-" + t); if (S.tab === t) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  ["log","history","progress","targets","skills"].forEach(t => { const b = $("t-" + t); if (S.tab === t) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   $("u-kg").setAttribute("aria-pressed", S.unit === "kg"); $("u-lb").setAttribute("aria-pressed", S.unit === "lb");
   if (fid && $(fid)) { const el = $(fid); el.focus({preventScroll:true}); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch(e){} }
 }
@@ -1593,7 +2070,7 @@ async function downloadFile(name, text, type){
     return true;
   } catch(e) { toast("Couldn't create the file."); return false; }
 }
-const backupJSON = () => JSON.stringify({app:"repbook", format:1, version:APP_VERSION, exportedAt:new Date().toISOString(), unit:S.unit, gyms:S.gyms, workouts:sorted().reverse(), targets:S.targets}, null, 1);
+const backupJSON = () => JSON.stringify({app:"repbook", format:1, version:APP_VERSION, exportedAt:new Date().toISOString(), unit:S.unit, gyms:S.gyms, workouts:sorted().reverse(), targets:S.targets, skills:S.skills}, null, 1);
 async function backup(){
   if (await downloadFile("rep-book-backup-" + today() + ".json", backupJSON(), "application/json")) { ls.set("repbook-last-backup", today()); toast("Backup saved"); render(); if (S.settings) renderSettings(); }
 }
@@ -1618,6 +2095,13 @@ function cleanTarget(t){
   else Object.assign(out, {activity:String(t.activity || "Run").slice(0, 40), metric:String(t.metric || "distance").slice(0, 20), km:numOr0(t.km), minutes:numOr0(t.minutes), steps:Math.round(numOr0(t.steps))});
   return out;
 }
+function cleanSkill(x){
+  const def = x && typeof x === "object" && skillDef(x.skill || x.id); if (!def) return null;
+  const n = def.stages.length, st = v => Math.max(0, Math.min(n, Math.round(numOr0(v))));
+  const sessions = (Array.isArray(x.sessions) ? x.sessions : []).filter(s => s && isDate(s.d)).slice(-2000).map(s => ({d:s.d, s:Math.min(st(s.s), n - 1), n:String(s.n || "").slice(0, 300)}));
+  const passed = (Array.isArray(x.passed) ? x.passed : []).filter(p => p && isDate(p.d)).map(p => ({s:st(p.s), d:p.d}));
+  return {skill:def.id, stage:st(x.stage), startedAt:isDate(x.startedAt) ? x.startedAt : today(), sessions, passed, doneAt:isDate(x.doneAt) ? x.doneAt : "", createdAt:numOr0(x.createdAt) || Date.now()};
+}
 const idOk = id => typeof id === "string" && /^[\w.-]{1,60}$/.test(id);
 function readRestoreFile(file){
   if (!file) return;
@@ -1629,7 +2113,8 @@ function readRestoreFile(file){
     const workouts = b.workouts.map(w => ({id:idOk(w && w.id) ? w.id : newId(), data:cleanWorkout(w)})).filter(x => x.data);
     const targets = (Array.isArray(b.targets) ? b.targets : []).map(t => ({id:idOk(t && t.id) ? t.id : newId(), data:cleanTarget(t)})).filter(x => x.data);
     const gyms = (Array.isArray(b.gyms) ? b.gyms : []).filter(g => g && idOk(g.id) && g.name).map(g => ({id:g.id, name:String(g.name).slice(0, 40), city:String(g.city || "").slice(0, 40), sub:g.sub ? String(g.sub).slice(0, 40) : ""}));
-    S.restore = {workouts, targets, gyms, unit:b.unit === "lb" ? "lb" : "kg", when:b.exportedAt ? String(b.exportedAt).slice(0, 10) : ""};
+    const skills = (Array.isArray(b.skills) ? b.skills : []).map(x => { const data = cleanSkill(x); return data && {id:data.skill, data}; }).filter(Boolean);
+    S.restore = {workouts, targets, skills, gyms, unit:b.unit === "lb" ? "lb" : "kg", when:b.exportedAt ? String(b.exportedAt).slice(0, 10) : ""};
     renderRestore();
   };
   r.readAsText(file);
@@ -1637,7 +2122,7 @@ function readRestoreFile(file){
 function renderRestore(){
   const b = S.restore; if (!b) return;
   const newW = b.workouts.filter(x => !store.data.workouts[x.id]).length, newT = b.targets.filter(x => !store.data.targets[x.id]).length, newG = b.gyms.filter(g => !S.gyms.some(x => x.id === g.id)).length;
-  const have = S.workouts.length + S.targets.length;
+  const have = S.workouts.length + S.targets.length + S.skills.length;
   S.detail = {restore:true}; $("detail").hidden = false; syncLock();
   $("detail").innerHTML = `<div class="dt-card">
     <div class="dt-head"><div><h2>Restore backup</h2><small>${b.when && isDate(b.when) ? "Saved " + fmtDate(b.when) : "Rep Book backup"}</small></div><button class="icon" data-act="rs-cancel" aria-label="Close">×</button></div>
@@ -1646,6 +2131,7 @@ function renderRestore(){
       <div class="stat"><span class="big">${b.targets.length}</span><span class="lbl">targets${have ? `, ${newT} new` : ""}</span></div>
       <div class="stat"><span class="big">${b.gyms.length}</span><span class="lbl">gyms${have ? `, ${newG} new` : ""}</span></div>
     </div>
+    ${b.skills.length ? `<p class="st-note">Also <b>${b.skills.length} skill${b.skills.length === 1 ? "" : "s"}</b> in progress${have ? `, ${b.skills.filter(x => !store.data.skills[x.id]).length} new (skills you already have here are kept as they are)` : ""}.</p>` : ""}
     ${have ? `<p class="st-note">You already have <b>${S.workouts.length} workout${S.workouts.length === 1 ? "" : "s"}</b> here. <b>Merge</b> adds what's missing and keeps everything you have. <b>Replace</b> throws your current log away and loads the file instead.</p>` : `<p class="st-note">This device has no log yet, so the file is loaded as is.</p>`}
     <button class="primary" data-act="rs-merge" ${S.saving ? "disabled" : ""}>${S.saving ? "Restoring…" : have ? "Merge into my log" : "Restore"}</button>
     ${have ? `<button class="small danger" data-act="rs-replace" style="align-self:center">${S.armed === "rs" ? "Tap again to replace everything" : "Replace my log with this file"}</button>` : ""}
@@ -1654,16 +2140,17 @@ function renderRestore(){
 async function applyRestore(mode){
   const b = S.restore; if (!b || S.saving) return;
   const d = store.data;
-  const have = {workouts:Object.assign({}, d.workouts), targets:Object.assign({}, d.targets), gyms:d.gyms.slice()};
-  if (mode === "replace") { have.workouts = {}; have.targets = {}; have.gyms = []; }
-  const addW = b.workouts.filter(x => !have.workouts[x.id]), addT = b.targets.filter(x => !have.targets[x.id]);
+  const have = {workouts:Object.assign({}, d.workouts), targets:Object.assign({}, d.targets), skills:Object.assign({}, d.skills), gyms:d.gyms.slice()};
+  if (mode === "replace") { have.workouts = {}; have.targets = {}; have.skills = {}; have.gyms = []; }
+  const addW = b.workouts.filter(x => !have.workouts[x.id]), addT = b.targets.filter(x => !have.targets[x.id]), addS = (b.skills || []).filter(x => !have.skills[x.id]);
   const gyms = have.gyms.slice(); for (const g of b.gyms) if (!gyms.some(x => x.id === g.id)) gyms.push(g);
   if (!gyms.length) gyms.push(...DEFAULT_GYMS.map(g => Object.assign({}, g)));
   S.saving = true; renderRestore();
   try {
-    if (mode === "replace") { for (const id of Object.keys(d.workouts)) await store.remove("workouts", id); for (const id of Object.keys(d.targets)) await store.remove("targets", id); }
+    if (mode === "replace") { for (const id of Object.keys(d.workouts)) await store.remove("workouts", id); for (const id of Object.keys(d.targets)) await store.remove("targets", id); for (const id of Object.keys(d.skills || {})) await store.remove("skills", id); }
     for (const x of addW) await store.put("workouts", x.id, x.data);
     for (const x of addT) await store.put("targets", x.id, x.data);
+    for (const x of addS) await store.put("skills", x.id, x.data);
     await store.setGyms(gyms);
   } catch(e) { S.saving = false; if (!cloud()) store.loadLocal(); renderRestore(); return toast(errMsg(e)); }
   S.saving = false;
@@ -1741,6 +2228,7 @@ document.addEventListener("input", e => {
   if (t.id === "pk-q" && S.picker) { S.picker.q = t.value; renderPickerGrid(); return; }
   if (t.dataset.bind) { setBind(t.dataset.bind, t.value); saveDraft(); return; }
   if (t.dataset.tb && S.tDraft) S.tDraft[t.dataset.tb] = t.value;
+  if (t.dataset.sk === "note") S.skNote = t.value;
   if (t.dataset.gb) { if (!S.gDraft) S.gDraft = {name:"", city:""}; S.gDraft[t.dataset.gb] = t.value; }
 });
 $("file-restore").addEventListener("change", e => readRestoreFile(e.target.files && e.target.files[0]));
@@ -1757,7 +2245,11 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const act = b.dataset.act, d = S.draft, i = +b.dataset.i, j = +b.dataset.j, id = b.dataset.id;
   switch (act) {
-    case "tab": S.tab = b.dataset.v; S.armed = null; render(); window.scrollTo(0, 0); break;
+    case "tab": if (b.dataset.v === "skills" && S.tab === "skills") { S.skillOpen = null; S.skNote = null; } S.tab = b.dataset.v; S.armed = null; render(); window.scrollTo(0, 0); break;
+    case "sk-open": S.skillOpen = b.dataset.id; S.skStage = null; S.skNote = null; S.armed = null; render(); window.scrollTo(0, 0); break;
+    case "sk-back": S.skillOpen = null; S.skNote = null; S.armed = null; render(); window.scrollTo(0, 0); break;
+    case "sk-stage": S.skStage = (S.skStage == null ? (skillRec(S.skillOpen) ? -1 : 0) : S.skStage) === i ? -1 : i; render(); break;
+    case "sk-start": case "sk-log": case "sk-unlog": case "sk-check": case "sk-pass": case "sk-down": case "sk-del": skillAct(act, b); break;
     case "unit": setUnit(b.dataset.v); break;
     case "kind": d.kind = b.dataset.v; saveDraft(); render(); break;
     case "gym": d.gym = d.gym === b.dataset.v ? "" : b.dataset.v; saveDraft(); render(); break;
@@ -1842,6 +2334,10 @@ async function connectCloud(){
   }, lost);
   db.collection("targets").limit(500).onSnapshot(snap => {
     store.data.targets = {}; snap.docs.forEach(x => { store.data.targets[x.id] = x.data(); });
+    store.publish(); refreshAll();
+  }, lost);
+  db.collection("skills").limit(100).onSnapshot(snap => {
+    store.data.skills = {}; snap.docs.forEach(x => { store.data.skills[x.id] = x.data(); });
     store.publish(); refreshAll();
   }, lost);
   db.doc("settings/gyms").onSnapshot(s => {
